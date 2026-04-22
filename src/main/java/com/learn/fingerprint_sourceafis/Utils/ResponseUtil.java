@@ -8,6 +8,10 @@ public class ResponseUtil {
         return new ApiResponse<>(code, message, data);
     }
 
+    public static <T> ApiResponse<T> success(Integer code, String message) {
+        return new ApiResponse<>(code, message);
+    }
+
     public static <T> ApiResponse<T> error(Integer code, String message, T data) {
         return new ApiResponse<>(code, message, data);
     }

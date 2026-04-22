@@ -12,7 +12,21 @@ public class UserMapping {
         userResponse.setAddress(userModel.getAddress());
     }
 
+    public static UserResponse mappingListUserRes(UserModel userModel){
+
+        UserResponse userResponse = new UserResponse();
+        mappingUserRes(userModel, userResponse);
+        return userResponse;
+
+    }
+
     public static void mappingUserCreate(UserModel userModel, UserRequest userRequest){
+        userModel.setUsername(userRequest.getUsername());
+        userModel.setAge(userRequest.getAge());
+        userModel.setAddress(userRequest.getAddress());
+    }
+
+    public static void mappingUserUpdate(UserModel userModel, UserRequest userRequest){
         userModel.setUsername(userRequest.getUsername());
         userModel.setAge(userRequest.getAge());
         userModel.setAddress(userRequest.getAddress());

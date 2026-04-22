@@ -1,4 +1,4 @@
-package com.learn.fingerprint_sourceafis.Controllers;
+package com.learn.fingerprint_sourceafis.Controllers.FingerprintController;
 
 import com.learn.fingerprint_sourceafis.Dtos.Requests.FingerPrint.FingerprintRequest;
 import com.learn.fingerprint_sourceafis.Services.FingerPrintService;

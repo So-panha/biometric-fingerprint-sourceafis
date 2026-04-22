@@ -13,14 +13,61 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 
-import java.util.Objects;
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class UserServiceImpl implements UserService {
 
     @Autowired
     private UserRepository userRepository;
+
+
+
+    @Override
+    @Transactional
+    public void createUser(UserRequest userRequest) {
+
+        try {
+
+            UserModel userModel = new UserModel();
+            UserMapping.mappingUserCreate(userModel, userRequest);
+            userRepository.save(userModel);
+
+        }
+        catch (DataIntegrityViolationException ex){
+            throw new BadRequestExceptionCustom(ex.getMessage());
+        }
+
+
+    }
+
+
+    @Override
+    @Transactional
+    public void updateUser(UserRequest userRequest, Integer id) {
+
+        UserModel userModel = findUserById(id);
+        try {
+
+            UserMapping.mappingUserUpdate(userModel, userRequest);
+            userRepository.save(userModel);
+
+        }
+        catch (DataIntegrityViolationException ex){
+            throw new BadRequestExceptionCustom(ex.getMessage());
+        }
+
+    }
+
+    @Override
+    public List<UserResponse> getAllUsers() {
+
+        List<UserModel> userModelList = userRepository.findAll();
+        return userModelList.stream().map(UserMapping::mappingListUserRes).collect(Collectors.toList());
+
+    }
 
     @Override
     public UserResponse getUserById(Integer id) {
@@ -35,21 +82,32 @@ public class UserServiceImpl implements UserService {
 
     }
 
+
     @Override
     @Transactional
-    public void createUser(UserRequest userRequest) {
+    public void deleteUser(Integer id) {
 
+        UserModel userModel = findUserById(id);
         try {
 
-            UserModel userModel = new UserModel();
-            UserMapping.mappingUserCreate(userModel, userRequest);
-            UserModel userModelSave = userRepository.save(userModel);
+            userRepository.delete(userModel);
 
         }
         catch (DataIntegrityViolationException ex){
             throw new BadRequestExceptionCustom(ex.getMessage());
         }
 
+
+    }
+
+
+    private UserModel findUserById(Integer id){
+
+        Optional<UserModel> userModel = userRepository.findById(id);
+        if (userModel.isEmpty()){
+            throw new NotFoundExceptionCustom("User not found!");
+        }
+        return userModel.get();
 
     }
 

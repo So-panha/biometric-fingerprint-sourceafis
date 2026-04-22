@@ -17,4 +17,9 @@ public class ApiResponse<T> {
         this.data = data;
     }
 
+    public ApiResponse(Integer status, String message) {
+        this.status = status;
+        this.message = message;
+    }
+
 }
